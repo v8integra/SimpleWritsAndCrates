@@ -4,7 +4,7 @@
 ## Author: Keith Francis
 ## Version: 0.1.0
 ## SavedVariables: SimpleWritsAndCratesDB
-## IconTexture: Interface\Icons\INV_Scroll_03
+## IconTexture: Interface\AddOns\SimpleWritsAndCrates\Media\Icon.tga
 
 Core\Core.lua
 Data\WritData.lua

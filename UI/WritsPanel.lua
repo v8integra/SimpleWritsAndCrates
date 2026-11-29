@@ -13,7 +13,7 @@ local COLUMNS = {
         onClick = function(row) SWC.BuyPanel:OpenWrit(row) end,
     },
     {
-        key = "itemName", title = "Writ", width = 185,
+        key = "itemName", title = "Writ", width = 170,
         text = function(row)
             local text = row.itemName
             if row.quantity > 1 then text = text .. " x" .. row.quantity end
@@ -21,29 +21,35 @@ local COLUMNS = {
         end,
     },
     {
-        key = "profession", title = "Profession", width = 105,
+        key = "profession", title = "Profession", width = 100,
         text = function(row)
             if not row.profession then return Color("?", "808080") end
             return row.professionGuessed and Color(row.profession, "c0c0c0") or row.profession
         end,
     },
     {
-        key = "zone", title = "Deliver to", width = 130,
+        key = "zone", title = "Deliver to", width = 125,
         text = function(row) return row.zone or Color("unknown", "808080") end,
     },
     {
-        key = "writPrice", title = "Writ price", width = 100, align = "RIGHT",
+        key = "reputation", title = "Rep", width = 45, align = "RIGHT",
+        text = function(row)
+            return row.reputation and tostring(row.reputation) or Color("?", "808080")
+        end,
+    },
+    {
+        key = "writPrice", title = "Writ price", width = 93, align = "RIGHT",
         text = function(row) return SWC.Money(row.writPrice) end,
     },
     {
-        key = "itemPrice", title = "Item price", width = 100, align = "RIGHT",
+        key = "itemPrice", title = "Item price", width = 93, align = "RIGHT",
         text = function(row)
             if not row.itemPrice then return Color("not listed", "808080") end
             return SWC.Money(row.itemPrice)
         end,
     },
     {
-        key = "total", title = "Total", width = 100, align = "RIGHT",
+        key = "total", title = "Total", width = 93, align = "RIGHT",
         text = function(row) return row.total and SWC.Money(row.total) or Color("-", "808080") end,
     },
 }
@@ -76,6 +82,10 @@ local function ShowRowTooltip(row, owner)
         end
     else
         GameTooltip:AddLine("Delivery location not known yet; it's learned when you turn this writ in.", 0.6, 0.6, 0.6, true)
+    end
+    if row.reputation then
+        local perRep = row.total and ("  (" .. SWC.Money(math.floor(row.total / row.reputation)) .. " per rep)") or ""
+        GameTooltip:AddDoubleLine("Reputation", row.reputation .. perRep, 1, 1, 1, 1, 1, 1)
     end
     if row.profession and row.professionGuessed then
         GameTooltip:AddLine("Profession guessed from the item type.", 0.6, 0.6, 0.6)

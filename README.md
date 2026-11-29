@@ -12,6 +12,7 @@ Clicking the tab scans the auction house and lists every Craftsman's Writ for sa
 | Deliver to | Writ tooltips don't say where a writ goes. The zone comes from the built-in table in `Data/WritData.lua`, which has a profession for all 150 writs and a zone for 144. It's compiled from the ConquestCapped writ guide, warcraftmaps.com and the Icy Veins WoW Forever database. Hovering the row shows the customer, coordinates, tier and skill. |
 
 When you turn in a writ, the addon records the customer, zone and map position. What it records replaces the built-in entry, which fills in the writs the table is missing.
+| Rep | Reputation with your side's supply faction for turning it in: Journeyman 75, Expert 125, Artisan 200. Hovering the row shows the cost per rep. |
 | Writ price | The cheapest listing of the writ. |
 | Item price | The cheapest listing of the requested item, times the count. |
 | Total | Writ price plus item price. |
@@ -24,6 +25,8 @@ When you turn in a writ, the addon records the customer, zone and map position. 
 This tab lists every crate for sale. The ways to fill a crate are read from its tooltip, from lines like `20 x Copper Bar`. Each way is priced from the scan.
 
 The tab shows the crate price, the cheapest way to fill it, the price of that fill, and the total. Hovering a row lists every way to fill it and what each one costs.
+
+The **Favor** column shows the Merchant's Favor for turning the filled crate in. Gathered-goods crates (Herbs, Ore, Textiles, Curiosities) give 5, 10 or 15 at Apprentice, Journeyman and Expert. Crafted-goods crates (Fabrics, Ingots, Parts) give 10, 20 or 30. Artisan isn't confirmed yet, so its expected 20 or 40 is shown grey with a `~`. These amounts are player-reported, from [Out of Games](https://outof.games/realms/forever/auctions/waylaid-crates/). Hovering the row shows the cost per Favor.
 
 - Click a row to search for the crate.
 - Right-click a row to search for the cheapest fill item.

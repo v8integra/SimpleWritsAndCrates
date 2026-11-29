@@ -50,6 +50,9 @@ local function ReadDestination(lines)
     return nil
 end
 
+-- Reputation with your side's supply faction for turning a writ in, by tier.
+local REPUTATION = { Journeyman = 75, Expert = 125, Artisan = 200 }
+
 function Writs.Build(prices)
     local rows = {}
     for itemID, entry in pairs(prices.byID) do
@@ -111,6 +114,7 @@ function Writs.Build(prices)
                 professionGuessed = guessed,
                 skill = data.skill,
                 tier = tier,
+                reputation = tier and REPUTATION[tier],
             })
         end
     end

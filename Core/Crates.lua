@@ -80,6 +80,29 @@ local function ReadOptions(lines, prices)
     return options
 end
 
+-- Merchant's Favor for turning in a filled crate, by tier and kind. Gathered
+-- goods: Herbs, Ore, Textiles, Curiosities. Crafted goods: Fabrics, Ingots,
+-- Parts. Player-reported (outof.games/realms/forever/auctions/waylaid-crates);
+-- the Artisan amounts are expected but not yet confirmed.
+local FAVOR = {
+    Apprentice = { gathered = 5, crafted = 10 },
+    Journeyman = { gathered = 10, crafted = 20 },
+    Expert = { gathered = 15, crafted = 30 },
+    Artisan = { gathered = 20, crafted = 40, expected = true },
+}
+local CRAFTED = { Fabrics = true, Ingots = true, Parts = true }
+
+-- "Waylaid Crate: Flowering Expert Herbs" -> 15, false
+local function Favor(crateName)
+    local label = crateName:match("^Waylaid Crate: (.+)$")
+    if not label then return nil end
+    local tier = label:match("(%a+) %a+$")
+    local kind = label:match("(%a+)$")
+    local amounts = tier and FAVOR[tier]
+    if not amounts or not kind then return nil end
+    return amounts[CRAFTED[kind] and "crafted" or "gathered"], amounts.expected == true
+end
+
 function Crates.Build(prices)
     local rows = {}
     for itemID, entry in pairs(prices.byID) do
@@ -97,7 +120,10 @@ function Crates.Build(prices)
                 return (a.price or math.huge) < (b.price or math.huge)
             end)
 
+            local favor, favorExpected = Favor(entry.name)
             table.insert(rows, {
+                favor = favor,
+                favorExpected = favorExpected,
                 crateID = itemID,
                 crateName = entry.name,
                 cratePrice = entry.price,

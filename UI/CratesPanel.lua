@@ -13,11 +13,11 @@ local COLUMNS = {
         onClick = function(row) SWC.BuyPanel:OpenCrate(row) end,
     },
     {
-        key = "crateName", title = "Crate", width = 200,
+        key = "crateName", title = "Crate", width = 185,
         text = function(row) return Color(row.crateName, "ffd100") end,
     },
     {
-        key = "fillItem", title = "Cheapest fill", width = 220,
+        key = "fillItem", title = "Cheapest fill", width = 205,
         text = function(row)
             if row.cheapest then
                 return row.cheapest.count .. " x " .. row.cheapest.itemName
@@ -28,15 +28,24 @@ local COLUMNS = {
         sortValue = function(row) return row.cheapest and row.cheapest.itemName end,
     },
     {
-        key = "cratePrice", title = "Crate price", width = 100, align = "RIGHT",
+        -- Artisan amounts aren't confirmed yet, so they're shown grey with "~".
+        key = "favor", title = "Favor", width = 50, align = "RIGHT",
+        text = function(row)
+            if not row.favor then return Color("?", "808080") end
+            if row.favorExpected then return Color("~" .. row.favor, "a0a0a0") end
+            return tostring(row.favor)
+        end,
+    },
+    {
+        key = "cratePrice", title = "Crate price", width = 93, align = "RIGHT",
         text = function(row) return SWC.Money(row.cratePrice) end,
     },
     {
-        key = "fill", title = "Fill price", width = 100, align = "RIGHT",
+        key = "fill", title = "Fill price", width = 93, align = "RIGHT",
         text = function(row) return row.fill and SWC.Money(row.fill) or Color("-", "808080") end,
     },
     {
-        key = "total", title = "Total", width = 100, align = "RIGHT",
+        key = "total", title = "Total", width = 93, align = "RIGHT",
         text = function(row) return row.total and SWC.Money(row.total) or Color("-", "808080") end,
     },
 }
@@ -45,6 +54,13 @@ local function ShowRowTooltip(row, owner)
     GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
     GameTooltip:AddLine(row.crateName)
     GameTooltip:AddDoubleLine("Crate", SWC.Money(row.cratePrice) .. "  (" .. row.crateCount .. " listed)", 1, 1, 1, 1, 1, 1)
+    if row.favor then
+        local perFavor = row.total and ("  (" .. SWC.Money(math.floor(row.total / row.favor)) .. " per Favor)") or ""
+        GameTooltip:AddDoubleLine("Merchant's Favor", row.favor .. perFavor, 1, 1, 1, 1, 1, 1)
+        if row.favorExpected then
+            GameTooltip:AddLine("Artisan Favor isn't confirmed yet; this is the expected amount.", 0.6, 0.6, 0.6, true)
+        end
+    end
     if #row.options == 0 then
         GameTooltip:AddLine("Couldn't read fill options from this crate's tooltip.", 0.6, 0.6, 0.6, true)
     else

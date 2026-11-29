@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: Simple Writs and Crates
+## Notes: Adds Writs and Crates tabs to the auction house: what every writ and crate costs to buy and fill, and where writs go.
+## Author: Keith Francis
+## Version: 0.1.0
+## SavedVariables: SimpleWritsAndCratesDB
+## IconTexture: Interface\Icons\INV_Scroll_03
+
+Core\Core.lua
+Data\WritData.lua
+Core\Zones.lua
+Core\Learn.lua
+Core\Professions.lua
+Core\Scanner.lua
+Core\Writs.lua
+Core\Crates.lua
+Core\Buyer.lua
+UI\Widgets.lua
+UI\Table.lua
+UI\BuyPanel.lua
+UI\WritsPanel.lua
+UI\CratesPanel.lua
+UI\AuctionTabs.lua

@@ -2,7 +2,7 @@
 ## Title: Simple Writs and Crates
 ## Notes: Adds Writs and Crates tabs to the auction house: what every writ and crate costs to buy and fill, and where writs go.
 ## Author: Keith Francis
-## Version: 0.1.0
+## Version: 1.0.0
 ## SavedVariables: SimpleWritsAndCratesDB
 ## IconTexture: Interface\AddOns\SimpleWritsAndCrates\Media\Icon.tga
 

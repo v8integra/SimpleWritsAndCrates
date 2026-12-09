@@ -51,7 +51,8 @@ local function ReadDestination(lines)
 end
 
 -- Reputation with your side's supply faction for turning a writ in, by tier.
-local REPUTATION = { Journeyman = 75, Expert = 125, Artisan = 200 }
+-- Raised in the December 8, 2026 hotfixes (were 75 / 125 / 200).
+local REPUTATION = { Journeyman = 175, Expert = 225, Artisan = 300 }
 
 function Writs.Build(prices)
     local rows = {}

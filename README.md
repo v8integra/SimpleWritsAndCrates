@@ -12,7 +12,7 @@ Clicking the tab scans the auction house and lists every Craftsman's Writ for sa
 | Deliver to | Writ tooltips don't say where a writ goes. The zone comes from the built-in table in `Data/WritData.lua`, which has a profession for all 150 writs and a zone for 144. It's compiled from the ConquestCapped writ guide, warcraftmaps.com and the Icy Veins WoW Forever database. Hovering the row shows the customer, coordinates, tier and skill. |
 
 When you turn in a writ, the addon records the customer, zone and map position. What it records replaces the built-in entry, which fills in the writs the table is missing.
-| Rep | Reputation with your side's supply faction for turning it in: Journeyman 75, Expert 125, Artisan 200. Hovering the row shows the cost per rep. |
+| Rep | Reputation with your side's supply faction for turning it in: Journeyman 175, Expert 225, Artisan 300 (raised in the December 8, 2026 hotfixes; each writ can now be turned in once per character). Hovering the row shows the cost per rep. |
 | Writ price | The cheapest listing of the writ. |
 | Item price | The cheapest listing of the requested item, times the count. |
 | Total | Writ price plus item price. |
